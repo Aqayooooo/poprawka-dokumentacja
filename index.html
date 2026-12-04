@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poprawka - dokumentacja projektu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#start">poprawka<span>.</span></a>
+    <nav>
+      <a href="#start" data-tab="start">Start</a>
+      <a href="#wymagania" data-tab="wymagania">1. Wymagania</a>
+      <a href="#uzytkownik" data-tab="uzytkownik">2. Użytkownik</a>
+      <a href="#technika" data-tab="technika">3. Technika</a>
+    </nav>
+    <span class="klasa">klasa 4TP</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- START -->
+  <section class="page" id="page-start">
+    <h1>Dokumentacja projektu: system kolejkowania uczniów do nauczycieli</h1>
+    <p class="opis">
+      Poprawka to aplikacja do zapisywania się do nauczycieli na poprawy i konsultacje.
+      Nauczyciel dodaje wolne terminy, a uczeń wybiera termin w kalendarzu i wpisuje powód wizyty.
+    </p>
+
+    <div class="karty trzy">
+      <a class="karta link-karta" href="#wymagania">
+        <h3>1. Dokumentacja wymagań</h3>
+        <p>Cel systemu, interesariusze, wymagania funkcjonalne i niefunkcjonalne.</p>
+      </a>
+      <a class="karta link-karta" href="#uzytkownik">
+        <h3>2. Dokumentacja użytkownika</h3>
+        <p>Instrukcja krok po kroku dla ucznia i dla nauczyciela.</p>
+      </a>
+      <a class="karta link-karta" href="#technika">
+        <h3>3. Dokumentacja techniczna</h3>
+        <p>Architektura, technologie, API i baza danych.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- 1. WYMAGANIA -->
+  <section class="page" id="page-wymagania">
+    <h1>1. Dokumentacja wymagań</h1>
+
+    <h2>Cel systemu</h2>
+    <p>
+      System kolejkowania uczniów do nauczycieli (poprawy, konsultacje). Teraz trzeba łapać nauczyciela
+      na przerwie albo czekać pod pokojem nauczycielskim i nikt nie wie, ile osób przyjdzie na poprawę.
+      Czasem nauczyciel sam nie pamięta, komu obiecał poprawę.
+    </p>
+    <p>
+      W aplikacji nauczyciel wystawia wolne terminy, uczeń zapisuje się online i podaje powód,
+      a obie strony widzą kolejkę.
+    </p>
+    <p>Docelowo chcemy spróbować sprzedać tę technologię firmom Vulcan i Librus.</p>
+
+    <h2>Lista interesariuszy</h2>
+    <table class="tabela">
+      <tr><th>Interesariusz</th><th>Czego potrzebuje</th></tr>
+      <tr><td>Uczniowie</td><td>zapisać się na poprawę albo konsultacje i wiedzieć, którzy są w kolejce</td></tr>
+      <tr><td>Nauczyciele</td><td>dodawać wolne terminy i wiedzieć, kto przyjdzie i z czym</td></tr>
+      <tr><td>Rodzice</td><td>wiedzieć, czy dziecko poprawia oceny</td></tr>
+      <tr><td>Dyrekcja</td><td>logowanie szkolnym kontem, zgoda na wdrożenie</td></tr>
+      <tr><td>Administrator systemu</td><td>zakładanie kont, bezpieczeństwo, kopie zapasowe</td></tr>
+    </table>
+
+    <h2>Wymagania funkcjonalne i niefunkcjonalne</h2>
+    <div class="filtry">
+      <button class="filtr wlaczony" data-typ="">Wszystkie</button>
+      <button class="filtr" data-typ="F">Funkcjonalne</button>
+      <button class="filtr" data-typ="N">Niefunkcjonalne</button>
+      <input id="szukaj" type="search" placeholder="Szukaj...">
+    </div>
+    <table class="tabela" id="wymagania">
+      <tr><th>ID</th><th>Typ</th><th>Opis</th><th>Priorytet</th><th>Źródło</th></tr>
+      <tr data-typ="F"><td>F1</td><td>funkcjonalne</td><td>Logowanie ucznia i nauczyciela szkolnym mailem</td><td>W</td><td>Dyrekcja</td></tr>
+      <tr data-typ="F"><td>F2</td><td>funkcjonalne</td><td>Nauczyciel może dodać wolne terminy</td><td>W</td><td>Nauczyciel</td></tr>
+      <tr data-typ="F"><td>F3</td><td>funkcjonalne</td><td>Uczeń może wpisać się na wolny termin (poprawa)</td><td>W</td><td>Uczniowie</td></tr>
+      <tr data-typ="F"><td>F4</td><td>funkcjonalne</td><td>Uczeń wpisuje powód wizyty</td><td>W</td><td>Nauczyciel</td></tr>
+      <tr data-typ="F"><td>F5</td><td>funkcjonalne</td><td>Uczeń widzi swoje miejsce w kolejce i może zrezygnować</td><td>M</td><td>Uczniowie</td></tr>
+      <tr data-typ="F"><td>F6</td><td>funkcjonalne</td><td>Nauczyciel widzi listę zapisanych uczniów i może odwołać termin</td><td>W</td><td>Nauczyciel</td></tr>
+      <tr data-typ="F"><td>F7</td><td>funkcjonalne</td><td>Nie da się dodać terminu w święto ani w weekend</td><td>N</td><td>Dyrekcja</td></tr>
+      <tr data-typ="N"><td>N1</td><td>niefunkcjonalne</td><td>Aplikacja webowa i mobilna</td><td>M</td><td>Uczniowie</td></tr>
+      <tr data-typ="N"><td>N2</td><td>niefunkcjonalne</td><td>Hasła są przechowywane w postaci zaszyfrowanej</td><td>M</td><td>Administrator</td></tr>
+      <tr data-typ="N"><td>N3</td><td>niefunkcjonalne</td><td>Strona ładuje się szybko (do 2 sekund)</td><td>M</td><td>Uczniowie</td></tr>
+      <tr data-typ="N"><td>N4</td><td>niefunkcjonalne</td><td>Działa w Chrome i Firefox</td><td>M</td><td>Uczniowie</td></tr>
+    </table>
+    <p class="maly">Priorytet: W - wysoki, M - średni, N - niski</p>
+  </section>
+
+  <!-- 2. UŻYTKOWNIK -->
+  <section class="page" id="page-uzytkownik">
+    <h1>2. Dokumentacja użytkownika</h1>
+
+    <h2>Czym jest aplikacja?</h2>
+    <p>
+      Poprawka to strona (działa też na telefonie), na której można zapisać się do nauczyciela
+      na poprawę sprawdzianu albo na konsultacje. Logujesz się szkolnym mailem, wybierasz wolny termin
+      i piszesz, z czym przychodzisz. Docelowo strona ma być zintegrowana z serwisem eduVULCAN.
+    </p>
+
+    <h2>Instrukcja krok po kroku</h2>
+    <div class="filtry">
+      <button class="filtr wlaczony" data-rola="uczen">Uczeń</button>
+      <button class="filtr" data-rola="nauczyciel">Nauczyciel</button>
+    </div>
+
+    <div class="instrukcja">
+      <div>
+        <ol class="kroki" id="kroki-uczen">
+          <li data-ekran="logowanie" data-hl="mail"><b>Zaloguj się szkolnym mailem</b>
+            <span>Wpisz szkolny adres i hasło. Prywatny mail (gmail itp.) nie zadziała.</span></li>
+          <li data-ekran="kalendarz" data-hl="termin"><b>Zobacz kalendarz i zarezerwuj termin</b>
+            <span>Na górze możesz wybrać nauczyciela. Niebieskie terminy są wolne, przekreślone są już pełne.</span></li>
+          <li data-ekran="zapis" data-hl="powod"><b>Wpisz powód wizyty</b>
+            <span>Wybierz poprawa albo konsultacje, napisz krótko o co chodzi i kliknij "Wpisz się".</span></li>
+          <li data-ekran="wizyty" data-hl="kolejka"><b>Sprawdź miejsce w kolejce</b>
+            <span>W "Moje wizyty" widać, którym jesteś w kolejce. Tam też można zrezygnować.</span></li>
+        </ol>
+        <ol class="kroki" id="kroki-nauczyciel" hidden>
+          <li data-ekran="logowanie" data-hl="mail"><b>Zaloguj się szkolnym mailem</b>
+            <span>Strona sama rozpozna, że jesteś nauczycielem.</span></li>
+          <li data-ekran="nauczyciel" data-hl="formularz"><b>Dodaj wolny termin</b>
+            <span>Wybierz datę, godziny, salę i ile osób może przyjść, potem "Dodaj termin".</span></li>
+          <li data-ekran="nauczyciel" data-hl="lista"><b>Zobacz kto się zapisał</b>
+            <span>Przy terminie jest lista uczniów w kolejności zapisu i ich powody.</span></li>
+        </ol>
+        <div class="przyciski">
+          <button id="wstecz">Wstecz</button>
+          <button id="dalej" class="ciemny">Dalej</button>
+        </div>
+      </div>
+
+      <div class="makieta">
+        <div class="pasek">szkic interfejsu</div>
+
+        <div class="ekran" id="ekran-logowanie">
+          <div class="m-logo">poprawka.</div>
+          <div class="m-box waski">
+            <b>Zaloguj się</b>
+            <label>Szkolny e-mail</label>
+            <div class="m-pole" data-hl="mail">m.sobczak@szkola.edu.pl</div>
+            <label>Hasło</label>
+            <div class="m-pole">********</div>
+            <div class="m-btn">Zaloguj się</div>
+          </div>
+        </div>
+
+        <div class="ekran" id="ekran-kalendarz">
+          <div class="m-logo">poprawka. <small>Michał S. 4TP</small></div>
+          <div class="m-nauczyciele"><span class="on">Wszyscy</span><span>Dudek</span><span>Grabowski</span><span>Zając</span></div>
+          <div class="m-tydzien">
+            <div><b>pon 9.11</b><p class="m-t">14:30 Dudek<br>s. 214</p><p class="m-t pelny">15:00 Zając</p></div>
+            <div><b>wt 10.11</b><p class="m-t" data-hl="termin">14:30 Grabowski<br>s. 12, wolne 2/3</p></div>
+            <div class="wolne"><b>śr 11.11</b>święto</div>
+            <div><b>czw 12.11</b><p class="m-t">13:45 Dudek<br>s. 214</p></div>
+            <div><b>pt 13.11</b><small>brak</small></div>
+          </div>
+        </div>
+
+        <div class="ekran" id="ekran-zapis">
+          <div class="m-logo">poprawka.</div>
+          <div class="m-box waski">
+            <b>Zapis na termin</b>
+            <p class="m-szary">Tomasz Grabowski, matematyka<br>wt 10.11, 14:30-15:00, sala 12</p>
+            <div class="m-wybor"><span class="on">Poprawa</span><span>Konsultacje</span></div>
+            <label>Powód wizyty</label>
+            <div class="m-pole wysokie" data-hl="powod">poprawa kartkówki z logarytmów</div>
+            <div class="m-btn">Wpisz się</div>
+          </div>
+        </div>
+
+        <div class="ekran" id="ekran-wizyty">
+          <div class="m-logo">poprawka. <small>Michał S. 4TP</small></div>
+          <b>Moje wizyty</b>
+          <div class="m-box">
+            <p><b>wtorek 10.11, 14:30</b><br><span class="m-szary">T. Grabowski, matematyka, sala 12</span></p>
+            <p data-hl="kolejka">Jesteś <b class="duze">2.</b> w kolejce</p>
+            <div class="m-btn jasny">Zrezygnuj</div>
+          </div>
+        </div>
+
+        <div class="ekran" id="ekran-nauczyciel">
+          <div class="m-logo">poprawka. <small>K. Dudek</small></div>
+          <div class="m-dwa">
+            <div class="m-box" data-hl="formularz">
+              <b>Dodaj wolny termin</b>
+              <label>Data</label><div class="m-pole">10.11.2026</div>
+              <label>Godziny</label><div class="m-pole">14:30 - 15:00</div>
+              <label>Sala / miejsca</label><div class="m-pole">214 / 3</div>
+              <div class="m-btn">Dodaj termin</div>
+            </div>
+            <div class="m-box">
+              <b>Twoje terminy</b>
+              <p>wt 10.11, 14:30, s. 214 (2/3)</p>
+              <div data-hl="lista">
+                <p class="m-uczen">1. Wiktoria Lis 4TP<br><span class="m-szary">konsultacje: normalizacja bazy</span></p>
+                <p class="m-uczen">2. Kacper Wrona 3TI<br><span class="m-szary">poprawa: zapytania SQL</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Pytania</h2>
+    <details><summary>Termin jest szary i nie da się go kliknąć</summary>
+      <p>Termin już minął albo nie ma wolnych miejsc. Trzeba wybrać inny.</p></details>
+    <details><summary>Nie mogę dodać terminu na 11 listopada</summary>
+      <p>To święto, w dni wolne nie da się dodawać terminów.</p></details>
+    <details><summary>Zapomniałem hasła</summary>
+      <p>Na razie trzeba zgłosić się do administratora szkoły.</p></details>
+  </section>
+
+  <!-- 3. TECHNIKA -->
+  <section class="page" id="page-technika">
+    <h1>3. Dokumentacja techniczna</h1>
+
+    <h2>Opis architektury</h2>
+    <p class="maly">Kliknij element, żeby zobaczyć opis.</p>
+    <div class="schemat">
+      <div class="blok wybrany" data-opis="Frontend robimy w React. Wyświetla kalendarz, formularze i wysyła zapytania do backendu (HTTP, dane w JSON).">Frontend<br><small>React (web)</small></div>
+      <div class="strzalka">&lt;-&gt;<br><small>HTTP/JSON</small></div>
+      <div class="blok" data-opis="Backend w Node.js z frameworkiem Express.js. Obsługuje logowanie, terminy i zapisy (REST API), sprawdza czy są wolne miejsca.">Backend<br><small>Node.js + Express.js</small></div>
+      <div class="strzalka">&lt;-&gt;</div>
+      <div class="blok" data-opis="Baza danych PostgreSQL, trzy tabele: users, slots, bookings.">Baza danych<br><small>PostgreSQL</small></div>
+    </div>
+    <p class="karta" id="opis-bloku">Frontend robimy w React. Wyświetla kalendarz, formularze i wysyła zapytania do backendu (HTTP, dane w JSON).</p>
+
+    <h2>Stos technologiczny</h2>
+    <table class="tabela">
+      <tr><th>Co</th><th>Technologia</th></tr>
+      <tr><td>Interfejs użytkownika</td><td>JavaScript, framework React</td></tr>
+      <tr><td>Styl</td><td>Tailwind CSS</td></tr>
+      <tr><td>Budowanie</td><td>Vite</td></tr>
+      <tr><td>Logika</td><td>Node.js + framework Express.js, RESTful API</td></tr>
+      <tr><td>Baza danych</td><td>PostgreSQL (opcjonalnie MongoDB)</td></tr>
+      <tr><td>Hasła</td><td>bcrypt (szyfrowanie haseł)</td></tr>
+    </table>
+
+    <h2>Skąd bierzemy API</h2>
+    <ul>
+      <li><b>Własne API</b> - piszemy je sami w Express.js (lista niżej).</li>
+      <li><b>Nager.Date</b> - darmowe API ze świętami w Polsce, nie trzeba klucza. Używamy go, żeby nie dało się dodać terminu w święto.</li>
+      <li><b>Logowanie</b> - na razie mail i hasło, w przyszłości "Zaloguj przez Google" na kontach szkolnych.</li>
+      <li><b>eduVULCAN / Librus</b> - nie mają publicznego API, więc integracja byłaby dopiero po dogadaniu się z firmą.</li>
+    </ul>
+
+    <div class="karta">
+      <b>Test API ze świętami</b>
+      <p class="maly">https://date.nager.at/api/v3/PublicHolidays/2026/PL</p>
+      <button id="swieta" class="ciemny">Pobierz święta</button>
+      <ul id="lista-swiat"></ul>
+    </div>
+
+    <h2>Struktura API</h2>
+    <table class="tabela">
+      <tr><th>Metoda</th><th>Adres</th><th>Kto</th><th>Co robi</th></tr>
+      <tr><td>POST</td><td>/api/login</td><td>wszyscy</td><td>logowanie</td></tr>
+      <tr><td>GET</td><td>/api/teachers</td><td>zalogowani</td><td>lista nauczycieli</td></tr>
+      <tr><td>GET</td><td>/api/slots</td><td>zalogowani</td><td>wolne terminy</td></tr>
+      <tr><td>POST</td><td>/api/slots</td><td>nauczyciel</td><td>dodanie terminu</td></tr>
+      <tr><td>DELETE</td><td>/api/slots/:id</td><td>nauczyciel</td><td>odwołanie terminu</td></tr>
+      <tr><td>POST</td><td>/api/bookings</td><td>uczeń</td><td>zapis na termin</td></tr>
+      <tr><td>GET</td><td>/api/bookings</td><td>uczeń</td><td>moje wizyty</td></tr>
+      <tr><td>DELETE</td><td>/api/bookings/:id</td><td>uczeń</td><td>rezygnacja</td></tr>
+    </table>
+
+    <p>Przykład - zapis na termin:</p>
+<pre>POST /api/bookings
+{
+  "slotId": 14,
+  "kind": "poprawa",
+  "reason": "poprawa kartkówki z logarytmów"
+}
+
+odpowiedź (200):
+{
+  "id": 31,
+  "position": 2
+}</pre>
+
+    <h2>Baza danych</h2>
+    <div class="karty trzy">
+      <div class="karta">
+        <b>users</b>
+        <ul class="kolumny">
+          <li>id (PK)</li><li>email</li><li>name</li><li>role (uczeń / nauczyciel)</li><li>class_name</li><li>password_hash</li>
+        </ul>
+      </div>
+      <div class="karta">
+        <b>slots</b> <span class="maly">(wolne terminy)</span>
+        <ul class="kolumny">
+          <li>id (PK)</li><li>teacher_id (FK -&gt; users)</li><li>start</li><li>end</li><li>room</li><li>places</li>
+        </ul>
+      </div>
+      <div class="karta">
+        <b>bookings</b> <span class="maly">(zapisy)</span>
+        <ul class="kolumny">
+          <li>id (PK)</li><li>slot_id (FK -&gt; slots)</li><li>student_id (FK -&gt; users)</li><li>kind</li><li>reason</li>
+        </ul>
+      </div>
+    </div>
+
+<pre>CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  email TEXT NOT NULL,
+  name TEXT NOT NULL,
+  role TEXT NOT NULL,
+  class_name TEXT,
+  password_hash TEXT NOT NULL
+);
+
+CREATE TABLE slots (
+  id SERIAL PRIMARY KEY,
+  teacher_id INT REFERENCES users(id),
+  start TIMESTAMP NOT NULL,
+  "end" TIMESTAMP NOT NULL,
+  room TEXT,
+  places INT
+);
+
+CREATE TABLE bookings (
+  id SERIAL PRIMARY KEY,
+  slot_id INT REFERENCES slots(id),
+  student_id INT REFERENCES users(id),
+  kind TEXT,
+  reason TEXT
+);</pre>
+  </section>
+
+</main>
+
+<footer class="wrap">Projekt szkolny, klasa 4TP</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
